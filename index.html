@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>إذاعة القرآن - الشيخ الحصري مجود</title>
+  <meta name="description" content="بث مباشر لإذاعة القرآن للشيخ محمود خليل الحصري (مجود) - بث 24 ساعة.">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      background: #0a1f15;
+      color: #d4af37;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      -webkit-font-smoothing:antialiased;
+    }
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+      border: 1px solid rgba(212,175,55,0.12);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .logo { font-size: 46px; margin-bottom: 8px; }
+    h1 { font-size: 22px; color: #f0e68c; margin-bottom: 4px; }
+    h2 { font-size: 15px; color: #c8b882; font-weight: 400; margin-bottom: 14px; }
+    #status {
+      display: inline-block;
+      background: rgba(212,175,55,0.06);
+      border: 1px solid rgba(212,175,55,0.18);
+      color: #d4af37;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      min-width: 200px;
+    }
+    .controls { margin: 12px 0 18px; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap:wrap; }
+    .play-btn {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px solid #d4af37;
+      background: linear-gradient(180deg,#173829,#1a3d2a);
+      color: #d4af37;
+      font-size: 34px;
+      cursor: pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition: transform .12s ease;
+    }
+    .play-btn:active { transform: scale(.98); }
+    .play-btn:hover { background:#254d3a; }
+    .small {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212,175,55,0.12);
+      background: rgba(0,0,0,0.18);
+      color: #d4af37;
+      font-size: 14px;
+    }
+    .info {
+      background: rgba(0,0,0,0.25);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      color: #eadf9f;
+      margin: 12px 0;
+      line-height: 1.9;
+    }
+    .footer {
+      font-size: 12px;
+      color: #bfbfbf;
+      margin-top: 10px;
+    }
+    .volume {
+      display:flex;
+      gap:10px;
+      align-items:center;
+      color:#d4af37;
+    }
+    input[type="range"] { accent-color: #d4af37; }
+    @media (max-width:420px){
+      .play-btn { width:94px; height:94px; font-size:30px; }
+    }
+    .status-ok { color: #7fff7f; border-color: rgba(127,255,127,0.2); background: rgba(127,255,127,0.04);}
+    .status-warn { color: #ffd86b; border-color: rgba(255,216,107,0.14); background: rgba(255,216,107,0.02);}
+    .status-error { color: #ff9b9b; border-color: rgba(255,155,155,0.12); background: rgba(255,155,155,0.02);}
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <div class="logo" aria-hidden="true">📻</div>
+    <h1>إذاعة القرآن الكريم</h1>
+    <h2>الشيخ محمود خليل الحصري - مجود</h2>
+
+    <div id="status" role="status" aria-live="polite">&#128308; اضغط للتشغيل</div>
+
+    <div class="controls" aria-hidden="false">
+      <button id="playBtn" class="play-btn small" aria-pressed="false" aria-label="تشغيل أو إيقاف">
+        <span id="playIcon">&#9654;</span>
+      </button>
+
+      <div class="volume small" aria-hidden="false">
+        <label for="vol" style="font-size:13px">🔊</label>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="مستوى الصوت">
+      </div>
+
+      <button id="openStream" class="small" title="فتح رابط البث في نافذة جديدة" aria-label="فتح البث">
+        فتح الرابط
+      </button>
+    </div>
+
+    <div class="info">
+      🔊 بث مباشر - 24 ساعة<br>
+      🌍 يعمل من أي مكان في العالم • استهلاك منخفض جداً للبيانات
+    </div>
+    <div class="footer">لا يتوقف أبداً بإذن الله — يعمل على أضعف الإشارات</div>
+
+    <audio id="player" preload="none" crossorigin="anonymous">
+      <source src="https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad" type="audio/mpeg">
+      متصفحك لا يدعم عنصر الصوت. يمكنك <a href="https://backup.qurango.net/radio/mahmoud_khalil_alhussary_mojawwad" target="_blank" rel="noopener">فتح البث مباشرة</a>.
+    </audio>
+  </main>
+
+  <script>
+    (function(){
+      const audio = document.getElementById('player');
+      const btn = document.getElementById('playBtn');
+      const icon = document.getElementById('playIcon');
+      const status = document.getElementById('status');
+      const vol = document.getElementById('vol');
+      const openStream = document.getElementById('openStream');
+
+      let isPlaying = false;
+      let retryCount = 0;
+      const maxRetries = 6;
+
+      function setStatus(text, type){
+        status.textContent = text;
+        status.classList.remove('status-ok','status-warn','status-error');
+        if(type==='ok') status.classList.add('status-ok');
+        else if(type==='warn') status.classList.add('status-warn');
+        else if(type==='error') status.classList.add('status-error');
+      }
+
+      async function startPlayback(){
+        // Some browsers block autoplay unless user interacted; clicking the button counts.
+        try{
+          // ensure source loaded fresh
+          audio.load();
+          await audio.play();
+          isPlaying = true;
+          btn.setAttribute('aria-pressed','true');
+          icon.innerHTML = '&#9208;'; // pause icon
+          setStatus('🔴 البث يعمل — الشيخ الحصري مجود', 'ok');
+          retryCount = 0;
+        }catch(err){
+          // playback failed (CORS, autoplay, format, network...)
+          isPlaying = false;
+          btn.setAttribute('aria-pressed','false');
+          icon.innerHTML = '&#9654;';
+          setStatus('⚠️ فشل التشغيل — اضغط مرة أخرى أو افتح الرابط', 'warn');
+          console.error('play error:', err);
+        }
+      }
+
+      async function stopPlayback(){
+        try{
+          audio.pause();
+          isPlaying = false;
+          btn.setAttribute('aria-pressed','false');
+          icon.innerHTML = '&#9654;';
+          setStatus('⏸️ متوقف مؤقتاً', 'warn');
+        }catch(e){
+          console.error(e);
+        }
+      }
+
+      btn.addEventListener('click', function(){
+        if(isPlaying) stopPlayback();
+        else startPlayback();
+      });
+
+      vol.addEventListener('input', function(){
+        audio.volume = parseFloat(this.value);
+      });
+
+      openStream.addEventListener('click', function(){
+        const url = audio.querySelector('source')?.src || audio.src;
+        window.open(url, '_blank', 'noopener');
+      });
+
+      // reconnect logic on error/ended
+      audio.addEventListener('error', function(e){
+        console.warn('audio error event', e);
+        setStatus('🔄 جاري إعادة الاتصال...', 'warn');
+        // exponential backoff
+        retryCount++;
+        if(retryCount <= maxRetries){
+          const delay = Math.min(3000 * Math.pow(1.6, retryCount-1), 30000);
+          setTimeout(function(){
+            audio.load();
+            audio.play().catch(() => {
+              setStatus('⚠️ محاولة إعادة الاتصال فشلت — سيتم إعادة المحاولة...', 'warn');
+            });
+          }, delay);
+        } else {
+          setStatus('❌ لا يمكن الاتصال حالياً. افتح الرابط مباشرة أو جرّب لاحقاً.', 'error');
+        }
+      });
+
+      audio.addEventListener('ended', function(){
+        // Try to restart for continuous streaming
+        audio.load();
+        audio.play().catch(() => {
+          // ignore — user will see status
+        });
+      });
+
+      audio.addEventListener('playing', function(){
+        setStatus('🔴 البث يعمل — الشيخ الحصري مجود', 'ok');
+      });
+
+      audio.addEventListener('pause', function(){
+        if(!audio.error) setStatus('⏸️ متوقف مؤقتاً', 'warn');
+      });
+
+      // initialize default volume
+      audio.volume = parseFloat(vol.value);
+
+      // Accessibility: allow Space / Enter to toggle when button focused
+      btn.addEventListener('keydown', function(e){
+        if(e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          btn.click();
+        }
+      });
+
+      // If you prefer autoplay (not recommended because browsers block it), uncomment:
+      // startPlayback();
+    })();
+  </script>
+</body>
+</html>
